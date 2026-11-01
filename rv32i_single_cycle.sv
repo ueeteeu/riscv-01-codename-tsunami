@@ -1,52 +1,44 @@
-<<<<<<< HEAD
-// Educational single-cycle RV32 core with integer, M/A, simulation-oriented
+// Educational single-cycle RV64 core with integer, M/A, simulation-oriented
 // F/D, compressed FP memory operations, bit manipulation, M/S-mode, PMP, and
 // separately wired machine/supervisor interrupt-pending inputs.
 //
 // Instruction/data address outputs are physical addresses; program_counter is
 // virtual when Sv32 is active. Instruction reads are same-cycle; data memory
 // uses word lanes with adjacent-word ports for FLD/FSD.
-=======
-// A small, educational single-cycle RV32 CPU with integer, M/A, selected
-// Zbb/Zbs, and initial machine-mode privileged instruction support.
-//
-// Instruction memory returns a halfword-aligned 32-bit fetch window in the
-// same cycle. Data memory is word-wide; this core supports LB and aligned LW/SW.
->>>>>>> b6184187a2adc5d5114213cce2ba509a429c6955
 module rv32i_single_cycle (
     input  logic        clk,
     input  logic        reset,
     input  logic [63:0] time_counter, // Platform source exposed through the time/timeh CSRs.
 
-    output logic [31:0] instruction_address,
+    output logic [63:0] instruction_address,
     input  logic [31:0] instruction,
     input  logic        instruction_access_fault,
     input  logic        instruction_access_fault_next_halfword,
 
-    output logic [31:0] data_address,
-    output logic [31:0] data_write_data,
+    output logic [63:0] data_address,
+    output logic [63:0] data_write_data,
     output logic        data_write_enable,
-    output logic [3:0]  data_write_mask,
-    output logic [31:0] data_write_data_next_word,
+    output logic [7:0]  data_write_mask,
+    output logic [63:0] data_write_data_next_word,
     output logic        data_write_enable_next_word,
-    output logic [3:0]  data_write_mask_next_word,
-    input  logic [31:0] data_read_data,
-    input  logic [31:0] data_read_data_next_word,
+    output logic [7:0]  data_write_mask_next_word,
+    input  logic [63:0] data_read_data,
+    input  logic [63:0] data_read_data_next_word,
     input  logic        data_access_fault,
     input  logic        data_access_fault_next_word,
     input  logic [2:0]  external_interrupts, // [0] MSIP, [1] MTIP, [2] MEIP
     input  logic [2:0]  supervisor_interrupts, // [0] SSIP, [1] STIP, [2] SEIP
     output logic        pte_read_enable,
-    output logic [31:0] pte_read_address,
-    input  logic [31:0] pte_read_data,
+    output logic [63:0] pte_read_address,
+    input  logic [63:0] pte_read_data,
     input  logic        pte_access_fault,
 
-    output logic [31:0] program_counter,
+    output logic [63:0] program_counter,
     output logic        illegal_instruction
 );
     // The register file has 32 architectural registers. x0 is represented
     // by a constant read value and is never allowed to be written.
-    logic [31:0] registers [0:31];
+    logic [63:0] registers [0:31];
     logic [63:0] floating_registers [0:31];
 
     logic [4:0]  rs1;
@@ -55,8 +47,8 @@ module rv32i_single_cycle (
     logic [6:0]  opcode;
     logic [2:0]  funct3;
     logic [6:0]  funct7;
-    logic [31:0] rs1_value;
-    logic [31:0] rs2_value;
+    logic [63:0] rs1_value;
+    logic [63:0] rs2_value;
     logic [31:0] floating_rs1_value;
     logic [31:0] floating_rs2_value;
     logic [31:0] floating_rs3_value;
@@ -76,33 +68,33 @@ module rv32i_single_cycle (
     logic        data_pmp_read;
     logic        data_pmp_write;
     logic        data_pmp_denied;
-    logic [31:0] virtual_data_address;
+    logic [63:0] virtual_data_address;
     logic fetch_translation_ready;
     logic fetch_page_fault;
     logic fetch_translation_access_fault;
     logic data_translation_ready;
     logic data_page_fault;
     logic data_translation_access_fault;
-    logic [31:0] translated_fetch_address;
-    logic [31:0] translated_data_address;
+    logic [63:0] translated_fetch_address;
+    logic [63:0] translated_data_address;
     logic translation_stall;
     logic sfence_vma;
     logic sfence_vma_address_valid;
-    logic [31:0] sfence_vma_address;
+    logic [63:0] sfence_vma_address;
     logic sfence_vma_asid_valid;
     logic [8:0] sfence_vma_asid;
     logic        data_translation_request;
     logic        pte_pmp_denied;
 
-    logic [31:0] immediate_i;
-    logic [31:0] immediate_s;
-    logic [31:0] immediate_b;
-    logic [31:0] immediate_u;
-    logic [31:0] immediate_j;
+    logic [63:0] immediate_i;
+    logic [63:0] immediate_s;
+    logic [63:0] immediate_b;
+    logic [63:0] immediate_u;
+    logic [63:0] immediate_j;
 
-    logic [31:0] next_pc;
-    logic [31:0] decoded_next_pc;
-    logic [31:0] writeback_value;
+    logic [63:0] next_pc;
+    logic [63:0] decoded_next_pc;
+    logic [63:0] writeback_value;
     logic        register_write_enable;
     logic        floating_register_write_enable;
     logic        floating_unit_recognized;
@@ -113,43 +105,38 @@ module rv32i_single_cycle (
     logic [4:0]  floating_flags_write_data;
     logic [11:0] csr_address;
     logic        csr_write_enable;
-    logic [31:0] csr_write_data;
-    logic [31:0] csr_read_data;
+    logic [63:0] csr_write_data;
+    logic [63:0] csr_read_data;
     logic        csr_access_valid;
     logic        trap_valid;
-    logic [31:0] trap_cause;
-    logic [31:0] trap_value;
-    logic [31:0] trap_vector;
+    logic [63:0] trap_cause;
+    logic [63:0] trap_value;
+    logic [63:0] trap_vector;
     logic        mret;
     logic        sret;
-    logic [31:0] mret_address;
-    logic [31:0] sret_address;
+    logic [63:0] mret_address;
+    logic [63:0] sret_address;
     logic        interrupt_valid;
-    logic [31:0] interrupt_cause;
+    logic [63:0] interrupt_cause;
     logic [1:0]  current_privilege;
-    logic [31:0] csr_source_value;
-    logic [31:0] csr_new_value;
+    logic [63:0] csr_source_value;
+    logic [63:0] csr_new_value;
     logic        csr_write_attempt;
-<<<<<<< HEAD
     logic        instruction_retired;
-=======
-    logic [31:0] mret_address;
-    logic [31:0] csr_source_value;
-    logic [31:0] csr_new_value;
->>>>>>> b6184187a2adc5d5114213cce2ba509a429c6955
-    logic [63:0] product_unsigned;
-    logic signed [63:0] product_signed;
-    logic signed [63:0] product_signed_unsigned;
-    logic [31:0] shifted_load_data;
+    logic [127:0] product_unsigned;
+    logic signed [127:0] product_signed;
+    logic signed [127:0] product_signed_unsigned;
+    logic [63:0] shifted_load_data;
     logic [63:0] floating_writeback_value;
     logic        bitmanip_recognized;
-    logic [31:0] bitmanip_result;
+    logic [63:0] bitmanip_result;
     logic [31:0] decoded_instruction;
     logic        is_compressed;
     logic        illegal_compressed;
-    logic [31:0] pc_increment;
+    logic [63:0] pc_increment;
+    logic [31:0] rv64_word_result;
         logic        reservation_valid;
-        logic [31:0] reservation_address;
+        logic [63:0] reservation_address;
         logic        reservation_set;
         logic        reservation_clear;
 
@@ -191,7 +178,6 @@ module rv32i_single_cycle (
         .data_access_size(data_pmp_size),
         .data_access_read(data_pmp_read),
         .data_access_write(data_pmp_write),
-<<<<<<< HEAD
         .data_pmp_denied(data_pmp_denied),
         .pte_access_address(pte_read_address),
         .pte_access_enable(pte_read_enable),
@@ -228,10 +214,6 @@ module rv32i_single_cycle (
         .pte_read_address(pte_read_address),
         .pte_read_data(pte_read_data),
         .pte_access_fault(pte_access_fault || pte_pmp_denied)
-=======
-        .data_pmp_denied(data_pmp_denied)
-        .mret_address(mret_address)
->>>>>>> b6184187a2adc5d5114213cce2ba509a429c6955
     );
 
     rv32i_bitmanip bitmanip_unit (
@@ -276,7 +258,7 @@ module rv32i_single_cycle (
 
     // Memory supplies physical instruction/data reads combinationally.
     always_comb begin
-        shifted_load_data = data_read_data >> {data_address[1:0], 3'b000};
+        shifted_load_data = data_read_data >> {data_address[2:0], 3'b000};
     end
 
     // Keep address generation independent of memory responses so access-fault
@@ -349,19 +331,17 @@ module rv32i_single_cycle (
         // Reconstruct I/S/B/U/J-format immediates. I and S sign-extend 12 bits;
         // B and J also restore their implicit low zero bit, while U shifts the
         // encoded upper 20 bits into position.
-        // Each immediate is assembled separately because the ISA rearranges
-        // immediate bits in branch, store, and jump instruction formats.
-        immediate_i = {{20{decoded_instruction[31]}}, decoded_instruction[31:20]};
-        immediate_s = {{20{decoded_instruction[31]}}, decoded_instruction[31:25], decoded_instruction[11:7]};
-        immediate_b = {{19{decoded_instruction[31]}}, decoded_instruction[31], decoded_instruction[7],
+        immediate_i = {{52{decoded_instruction[31]}}, decoded_instruction[31:20]};
+        immediate_s = {{52{decoded_instruction[31]}}, decoded_instruction[31:25], decoded_instruction[11:7]};
+        immediate_b = {{51{decoded_instruction[31]}}, decoded_instruction[31], decoded_instruction[7],
                 decoded_instruction[30:25], decoded_instruction[11:8], 1'b0};
-        immediate_u = {decoded_instruction[31:12], 12'b0};
-        immediate_j = {{11{decoded_instruction[31]}}, decoded_instruction[31], decoded_instruction[19:12],
+        immediate_u = {{32{decoded_instruction[31]}}, decoded_instruction[31:12], 12'b0};
+        immediate_j = {{43{decoded_instruction[31]}}, decoded_instruction[31], decoded_instruction[19:12],
                 decoded_instruction[20], decoded_instruction[30:21], 1'b0};
 
         // x0 always reads as zero, regardless of the contents of the array.
-        rs1_value = (rs1 == 5'd0) ? 32'b0 : registers[rs1];
-        rs2_value = (rs2 == 5'd0) ? 32'b0 : registers[rs2];
+        rs1_value = (rs1 == 5'd0) ? 64'b0 : registers[rs1];
+        rs2_value = (rs2 == 5'd0) ? 64'b0 : registers[rs2];
         floating_rs1_value = floating_registers[rs1];
         floating_rs2_value = floating_registers[rs2];
         floating_rs3_value = floating_registers[decoded_instruction[31:27]];
@@ -371,31 +351,30 @@ module rv32i_single_cycle (
 
         // Extend operands before multiplying so all high-half products retain
         // the correct signed or unsigned 64-bit result.
-        product_unsigned = {32'b0, rs1_value} * {32'b0, rs2_value};
-        product_signed = $signed({{32{rs1_value[31]}}, rs1_value}) *
-                 $signed({{32{rs2_value[31]}}, rs2_value});
-        product_signed_unsigned = $signed({{32{rs1_value[31]}}, rs1_value}) *
-                      $signed({32'b0, rs2_value});
+        product_unsigned = rs1_value * rs2_value;
+        product_signed = $signed(rs1_value) * $signed(rs2_value);
+        product_signed_unsigned = $signed(rs1_value) * $unsigned(rs2_value);
     end
 
     // Decode the instruction and build the combinational datapath results.
     // Defaults describe a harmless sequential advance (a NOP-like behavior)
     // and ensure every output has a value for every instruction encoding.
     always_comb begin
-        pc_increment         = is_compressed ? 32'd2 : 32'd4;
+        pc_increment         = is_compressed ? 64'd2 : 64'd4;
         decoded_next_pc      = program_counter + pc_increment;
-        writeback_value      = 32'b0;
+        writeback_value      = 64'b0;
+        rv64_word_result      = 32'b0;
         register_write_enable = 1'b0;
         floating_register_write_enable = 1'b0;
         floating_writeback_value = 32'b0;
-        data_write_data_next_word = 32'b0;
+        data_write_data_next_word = 64'b0;
         data_write_enable_next_word = 1'b0;
-        data_write_mask_next_word = 4'b0;
+        data_write_mask_next_word = 8'b0;
         floating_flags_write_enable = 1'b0;
         floating_flags_write_data = 5'b0;
         data_write_data       = rs2_value;
         data_write_enable     = 1'b0;
-        data_write_mask       = 4'b0000;
+        data_write_mask       = 8'b0000;
         illegal_instruction   = 1'b0;
         csr_address           = decoded_instruction[31:20];
         csr_write_enable      = 1'b0;
@@ -404,8 +383,8 @@ module rv32i_single_cycle (
         csr_new_value         = 32'b0;
         csr_write_attempt    = 1'b0;
         trap_valid            = 1'b0;
-        trap_cause            = 32'b0;
-        trap_value            = 32'b0;
+        trap_cause            = 64'b0;
+        trap_value            = 64'b0;
         mret                  = 1'b0;
         sret                  = 1'b0;
             reservation_set       = 1'b0;
@@ -425,31 +404,23 @@ module rv32i_single_cycle (
                 case ({funct7, funct3})
                     {7'b0000000, 3'b000}: writeback_value = rs1_value + rs2_value; // ADD
                     {7'b0100000, 3'b000}: writeback_value = rs1_value - rs2_value; // SUB
-                    {7'b0000000, 3'b001}: writeback_value = rs1_value << rs2_value[4:0]; // SLL
+                    {7'b0000000, 3'b001}: writeback_value = rs1_value << rs2_value[5:0]; // SLL
                     {7'b0000000, 3'b010}: writeback_value = ($signed(rs1_value) < $signed(rs2_value)) ? 32'd1 : 32'd0; // SLT
                     {7'b0000000, 3'b011}: writeback_value = (rs1_value < rs2_value) ? 32'd1 : 32'd0; // SLTU
                     {7'b0000000, 3'b100}: writeback_value = rs1_value ^ rs2_value; // XOR
-                    {7'b0000000, 3'b101}: writeback_value = rs1_value >> rs2_value[4:0]; // SRL
-                    {7'b0100000, 3'b101}: writeback_value = $signed(rs1_value) >>> rs2_value[4:0]; // SRA
+                    {7'b0000000, 3'b101}: writeback_value = rs1_value >> rs2_value[5:0]; // SRL
+                    {7'b0100000, 3'b101}: writeback_value = $signed(rs1_value) >>> rs2_value[5:0]; // SRA
                     {7'b0000000, 3'b110}: writeback_value = rs1_value | rs2_value; // OR
                     {7'b0000000, 3'b111}: writeback_value = rs1_value & rs2_value; // AND
-                    {7'b0000001, 3'b000}: writeback_value = product_unsigned[31:0]; // MUL
-                    {7'b0000001, 3'b001}: writeback_value = product_signed[63:32]; // MULH
-                    {7'b0000001, 3'b010}: writeback_value = product_signed_unsigned[63:32]; // MULHSU
-                    {7'b0000001, 3'b011}: writeback_value = product_unsigned[63:32]; // MULHU
+                    {7'b0000001, 3'b000}: writeback_value = product_unsigned[63:0]; // MUL
+                    {7'b0000001, 3'b001}: writeback_value = product_signed[127:64]; // MULH
+                    {7'b0000001, 3'b010}: writeback_value = product_signed_unsigned[127:64]; // MULHSU
+                    {7'b0000001, 3'b011}: writeback_value = product_unsigned[127:64]; // MULHU
                     {7'b0000001, 3'b100}: begin // DIV, including architectural edge cases
                         if (rs2_value == 32'b0) writeback_value = 32'hffff_ffff;
                         else if (rs1_value == 32'h8000_0000 && rs2_value == 32'hffff_ffff)
                             writeback_value = 32'h8000_0000;
                         else writeback_value = $signed(rs1_value) / $signed(rs2_value);
-                    end
-                    {7'b0000001, 3'b101}: writeback_value = (rs2_value == 32'b0) ? 32'hffff_ffff : rs1_value / rs2_value; // DIVU
-                    {7'b0000001, 3'b110}: begin // REM, including architectural edge cases
-                        if (rs2_value == 32'b0) writeback_value = rs1_value;
-                        else if (rs1_value == 32'h8000_0000 && rs2_value == 32'hffff_ffff)
-                            writeback_value = 32'b0;
-                        else writeback_value = $signed(rs1_value) % $signed(rs2_value);
-                    end
                     end
                     {7'b0000001, 3'b101}: writeback_value = (rs2_value == 32'b0) ? 32'hffff_ffff : rs1_value / rs2_value; // DIVU
                     {7'b0000001, 3'b110}: begin // REM, including architectural edge cases
@@ -465,6 +436,42 @@ module rv32i_single_cycle (
                     end
                 endcase
                 end
+            end
+
+            7'b0111011: begin // RV64I word register arithmetic
+                register_write_enable = 1'b1;
+                rv64_word_result = 32'b0;
+                case ({funct7, funct3})
+                    {7'b0000000, 3'b000}: rv64_word_result = rs1_value[31:0] + rs2_value[31:0];
+                    {7'b0100000, 3'b000}: rv64_word_result = rs1_value[31:0] - rs2_value[31:0];
+                    {7'b0000000, 3'b001}: rv64_word_result = rs1_value[31:0] << rs2_value[5:0];
+                    {7'b0000000, 3'b101}: rv64_word_result = rs1_value[31:0] >> rs2_value[5:0];
+                    {7'b0100000, 3'b101}: rv64_word_result = $signed(rs1_value[31:0]) >>> rs2_value[5:0];
+                    default: begin illegal_instruction = 1'b1; register_write_enable = 1'b0; end
+                endcase
+                writeback_value = {{32{rv64_word_result[31]}}, rv64_word_result};
+            end
+
+            7'b0011011: begin // RV64I word-immediate arithmetic
+                register_write_enable = 1'b1;
+                rv64_word_result = 32'b0;
+                case (funct3)
+                    3'b000: rv64_word_result = rs1_value[31:0] + immediate_i[31:0];
+                    3'b001: begin
+                        if (decoded_instruction[31:25] == 7'b0000000)
+                            rv64_word_result = rs1_value[31:0] << decoded_instruction[24:20];
+                        else begin illegal_instruction = 1'b1; register_write_enable = 1'b0; end
+                    end
+                    3'b101: begin
+                        if (decoded_instruction[31:25] == 7'b0000000)
+                            rv64_word_result = rs1_value[31:0] >> decoded_instruction[24:20];
+                        else if (decoded_instruction[31:25] == 7'b0100000)
+                            rv64_word_result = $signed(rs1_value[31:0]) >>> decoded_instruction[24:20];
+                        else begin illegal_instruction = 1'b1; register_write_enable = 1'b0; end
+                    end
+                    default: begin illegal_instruction = 1'b1; register_write_enable = 1'b0; end
+                endcase
+                writeback_value = {{32{rv64_word_result[31]}}, rv64_word_result};
             end
 
             7'b0010011: begin // I-type immediate arithmetic
@@ -499,8 +506,6 @@ module rv32i_single_cycle (
             end
 
             7'b0000011: begin // Integer loads
-            7'b0000011: begin // LB and LW; the data port returns the containing word
-                data_address = rs1_value + immediate_i;
                 case (funct3)
                     3'b000: begin // LB sign-extends the selected byte
                         register_write_enable = 1'b1;
@@ -530,15 +535,21 @@ module rv32i_single_cycle (
                             trap_value = virtual_data_address;
                         end
                     end
-                    3'b010: begin // LW requires a word-aligned address
+                    3'b010: begin // LW sign-extends in RV64
                         if (data_address[1:0] == 2'b00) begin
                             register_write_enable = 1'b1;
-                            writeback_value = data_read_data;
-                        end else begin
-                            trap_valid = 1'b1;
-                            trap_cause = 32'd4;
-                            trap_value = virtual_data_address;
-                        end
+                            writeback_value = {{32{shifted_load_data[31]}}, shifted_load_data[31:0]};
+                        end else begin trap_valid = 1'b1; trap_cause = 32'd4; trap_value = virtual_data_address; end
+                    end
+                    3'b110: begin // LWU
+                        if (data_address[1:0] == 2'b00) begin
+                            register_write_enable = 1'b1;
+                            writeback_value = {32'b0, shifted_load_data[31:0]};
+                        end else begin trap_valid = 1'b1; trap_cause = 32'd4; trap_value = virtual_data_address; end
+                    end
+                    3'b011: begin // LD
+                        if (data_address[2:0] == 3'b000) begin register_write_enable = 1'b1; writeback_value = data_read_data; end
+                        else begin trap_valid = 1'b1; trap_cause = 32'd4; trap_value = virtual_data_address; end
                     end
                     default: illegal_instruction = 1'b1;
                 endcase
@@ -547,30 +558,18 @@ module rv32i_single_cycle (
             7'b0100011: begin // Integer stores
                 if (funct3 == 3'b000) begin // SB
                     data_write_enable = 1'b1;
-                    data_write_mask = 4'b0001 << data_address[1:0];
-                    data_write_data = rs2_value << {data_address[1:0], 3'b000};
+                    data_write_mask = 8'b00000001 << data_address[2:0];
+                    data_write_data = rs2_value << {data_address[2:0], 3'b000};
                 end else if (funct3 == 3'b001) begin // SH
-                    if (!data_address[0]) begin
-                        data_write_enable = 1'b1;
-                        data_write_mask = 4'b0011 << data_address[1:0];
-                        data_write_data = rs2_value << {data_address[1:0], 3'b000};
-                    end else begin
-                        trap_valid = 1'b1;
-                        trap_cause = 32'd6;
-                        trap_value = virtual_data_address;
-                    end
+                    if (!data_address[0]) begin data_write_enable = 1'b1; data_write_mask = 8'b00000011 << data_address[2:0]; data_write_data = rs2_value << {data_address[2:0], 3'b000}; end
+                    else begin trap_valid = 1'b1; trap_cause = 32'd6; trap_value = virtual_data_address; end
                 end else if (funct3 == 3'b010) begin // SW
-                    if (data_address[1:0] == 2'b00) begin
-                        data_write_enable = 1'b1;
-                        data_write_mask = 4'b1111;
-                    end else begin
-                        trap_valid = 1'b1;
-                        trap_cause = 32'd6;
-                        trap_value = virtual_data_address;
-                    end
-                end else begin
-                    illegal_instruction = 1'b1;
-                end
+                    if (data_address[1:0] == 2'b00) begin data_write_enable = 1'b1; data_write_mask = 8'b00001111 << data_address[2:0]; data_write_data = rs2_value << {data_address[2:0], 3'b000}; end
+                    else begin trap_valid = 1'b1; trap_cause = 32'd6; trap_value = virtual_data_address; end
+                end else if (funct3 == 3'b011) begin // SD
+                    if (data_address[2:0] == 3'b000) begin data_write_enable = 1'b1; data_write_mask = 8'b11111111; end
+                    else begin trap_valid = 1'b1; trap_cause = 32'd6; trap_value = virtual_data_address; end
+                end else illegal_instruction = 1'b1;
             end
 
             7'b0000111: begin // FLW
@@ -721,14 +720,7 @@ module rv32i_single_cycle (
                     end else if (data_access_fault) begin
                         trap_valid = 1'b1;
                         trap_cause = (decoded_instruction[31:27] == 5'b00010) ? 32'd5 : 32'd7;
-<<<<<<< HEAD
                         trap_value = virtual_data_address;
-=======
-                        trap_value = data_address;
-                    data_address = rs1_value;
-                    if (funct3 != 3'b010) begin
-                        illegal_instruction = 1'b1;
->>>>>>> b6184187a2adc5d5114213cce2ba509a429c6955
                     end else if (data_address[1:0] != 2'b00) begin
                         trap_valid = 1'b1;
                         trap_cause = (decoded_instruction[31:27] == 5'b00010) ? 32'd4 : 32'd6;
@@ -778,10 +770,6 @@ module rv32i_single_cycle (
                                         2'b01: trap_cause = 32'd9;
                                         default: trap_cause = 32'd11;
                                     endcase
-                            12'h000: begin // ECALL from machine mode
-                                if (rd == 0 && rs1 == 0) begin
-                                    trap_valid = 1'b1;
-                                    trap_cause = 32'd11;
                                 end else illegal_instruction = 1'b1;
                             end
                             12'h001: begin // EBREAK
@@ -795,8 +783,6 @@ module rv32i_single_cycle (
                             end
                             12'h302: begin // MRET
                                 if (rd == 0 && rs1 == 0 && current_privilege == 2'b11) begin
-                            12'h302: begin // MRET
-                                if (rd == 0 && rs1 == 0) begin
                                     mret = 1'b1;
                                     decoded_next_pc = mret_address;
                                 end else illegal_instruction = 1'b1;
@@ -830,10 +816,6 @@ module rv32i_single_cycle (
                             !(decoded_instruction[31:30] == 2'b11 && csr_write_attempt)) begin
                             register_write_enable = 1'b1;
                             writeback_value = csr_read_data;
-                        if (csr_access_valid) begin
-                            register_write_enable = 1'b1;
-                            writeback_value = csr_read_data;
-                            if (funct3[2]) csr_source_value = {27'b0, rs1};
                             case (funct3[1:0])
                                 2'b01: begin // CSRRW[I]
                                     csr_new_value = csr_source_value;
@@ -897,12 +879,6 @@ module rv32i_single_cycle (
             instruction_access_fault !== 1'b1 &&
             !(instruction[1:0] === 2'b11 &&
               instruction_access_fault_next_halfword === 1'b1)) begin
-        // Route unsupported encodings to machine mode and suppress their
-        // architectural side effects. Synchronous exceptions take PC priority.
-        if (illegal_compressed) begin
-            illegal_instruction = 1'b1;
-        end
-        if (illegal_instruction) begin
             trap_valid = 1'b1;
             trap_cause = 32'd2;
             trap_value = is_compressed ? {16'b0, instruction[15:0]} : decoded_instruction;
@@ -1002,10 +978,6 @@ module rv32i_single_cycle (
             floating_register_write_enable = 1'b0;
             data_write_enable = 1'b0;
             data_write_enable_next_word = 1'b0;
-        if (trap_valid) begin
-            next_pc = trap_vector;
-            register_write_enable = 1'b0;
-            data_write_enable = 1'b0;
             csr_write_enable = 1'b0;
                 reservation_set = 1'b0;
                 reservation_clear = 1'b1;
@@ -1030,12 +1002,12 @@ module rv32i_single_cycle (
     // general-purpose registers; x0 still reads as zero through the logic above.
     always_ff @(posedge clk) begin
         if (reset) begin
-            program_counter <= 32'b0;
+            program_counter <= 64'b0;
                 reservation_valid <= 1'b0;
-                reservation_address <= 32'b0;
+                reservation_address <= 64'b0;
             for (integer index = 0; index < 32; index = index + 1) begin
-                registers[index] <= 32'b0;
-                floating_registers[index] <= 32'b0;
+                registers[index] <= 64'b0;
+                floating_registers[index] <= 64'b0;
             end
         end else begin
             program_counter <= next_pc;

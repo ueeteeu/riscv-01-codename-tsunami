@@ -1,18 +1,18 @@
 # RISC-V 01: Codename Tsunami
 
-An educational 32-bit RISC-V processor implemented as a single-cycle
+An educational 64-bit RISC-V processor implemented as a single-cycle
 SystemVerilog core. Instruction and data memories are separate interfaces;
 `rv32i_memory` provides behavioral memory for simulation. With Sv32 enabled,
 integrations must also connect the core's PTE-read sideband to physical memory.
 
 ## Implemented instruction sets
 
-- **RV32I:** integer arithmetic and shifts, comparisons, conditional branches,
+- **RV64I:** integer arithmetic and shifts, comparisons, conditional branches,
   `JAL`/`JALR`, `LUI`/`AUIPC`, and byte/halfword/word loads and stores.
 - **RV32M:** multiply, divide, and remainder operations, including architectural
   divide-by-zero and signed-overflow results.
 - **RV32A:** word `LR`/`SC` and word AMO operations.
-- **RV32C:** compressed integer instructions expanded to their RV32I forms,
+- **RV32C:** compressed integer instructions expanded to their RV64I forms,
   plus `C.FLD`, `C.FSD`, `C.FLW`, `C.FSW`, and stack-relative variants.
 - **RV32F:** single-precision loads/stores, arithmetic, square root, sign
   injection, min/max, fused operations, integer conversions, moves, comparisons,

@@ -11,29 +11,29 @@ module rv32i_system #(
     input  logic [63:0] time_counter,
     input  logic [2:0]  external_interrupts,
     input  logic [2:0]  supervisor_interrupts,
-    output logic [31:0] program_counter,
+    output logic [63:0] program_counter,
     output logic        illegal_instruction
 );
-    logic [31:0] instruction_address;
+    logic [63:0] instruction_address;
     logic [31:0] instruction;
     logic instruction_access_fault;
     logic instruction_access_fault_next_halfword;
 
-    logic [31:0] data_address;
-    logic [31:0] data_write_data;
+    logic [63:0] data_address;
+    logic [63:0] data_write_data;
     logic data_write_enable;
-    logic [3:0] data_write_mask;
-    logic [31:0] data_write_data_next_word;
+    logic [7:0] data_write_mask;
+    logic [63:0] data_write_data_next_word;
     logic data_write_enable_next_word;
-    logic [3:0] data_write_mask_next_word;
-    logic [31:0] data_read_data;
-    logic [31:0] data_read_data_next_word;
+    logic [7:0] data_write_mask_next_word;
+    logic [63:0] data_read_data;
+    logic [63:0] data_read_data_next_word;
     logic data_access_fault;
     logic data_access_fault_next_word;
 
     logic pte_read_enable;
-    logic [31:0] pte_read_address;
-    logic [31:0] pte_read_data;
+    logic [63:0] pte_read_address;
+    logic [63:0] pte_read_data;
     logic pte_access_fault;
 
     rv32i_single_cycle cpu (
