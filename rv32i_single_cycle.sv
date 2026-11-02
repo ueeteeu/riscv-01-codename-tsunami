@@ -353,7 +353,8 @@ module rv32i_single_cycle (
         // the correct signed or unsigned 64-bit result.
         product_unsigned = rs1_value * rs2_value;
         product_signed = $signed(rs1_value) * $signed(rs2_value);
-        product_signed_unsigned = $signed(rs1_value) * $unsigned(rs2_value);
+        product_signed_unsigned = {{64{rs1_value[63]}}, rs1_value} *
+                                  {64'b0, rs2_value};
     end
 
     // Decode the instruction and build the combinational datapath results.
@@ -417,19 +418,19 @@ module rv32i_single_cycle (
                     {7'b0000001, 3'b010}: writeback_value = product_signed_unsigned[127:64]; // MULHSU
                     {7'b0000001, 3'b011}: writeback_value = product_unsigned[127:64]; // MULHU
                     {7'b0000001, 3'b100}: begin // DIV, including architectural edge cases
-                        if (rs2_value == 32'b0) writeback_value = 32'hffff_ffff;
-                        else if (rs1_value == 32'h8000_0000 && rs2_value == 32'hffff_ffff)
-                            writeback_value = 32'h8000_0000;
+                        if (rs2_value == 64'b0) writeback_value = 64'hffff_ffff_ffff_ffff;
+                        else if (rs1_value == 64'h8000_0000_0000_0000 && rs2_value == 64'hffff_ffff_ffff_ffff)
+                            writeback_value = 64'h8000_0000_0000_0000;
                         else writeback_value = $signed(rs1_value) / $signed(rs2_value);
                     end
-                    {7'b0000001, 3'b101}: writeback_value = (rs2_value == 32'b0) ? 32'hffff_ffff : rs1_value / rs2_value; // DIVU
+                    {7'b0000001, 3'b101}: writeback_value = (rs2_value == 64'b0) ? 64'hffff_ffff_ffff_ffff : rs1_value / rs2_value; // DIVU
                     {7'b0000001, 3'b110}: begin // REM, including architectural edge cases
-                        if (rs2_value == 32'b0) writeback_value = rs1_value;
-                        else if (rs1_value == 32'h8000_0000 && rs2_value == 32'hffff_ffff)
-                            writeback_value = 32'b0;
+                        if (rs2_value == 64'b0) writeback_value = rs1_value;
+                        else if (rs1_value == 64'h8000_0000_0000_0000 && rs2_value == 64'hffff_ffff_ffff_ffff)
+                            writeback_value = 64'b0;
                         else writeback_value = $signed(rs1_value) % $signed(rs2_value);
                     end
-                    {7'b0000001, 3'b111}: writeback_value = (rs2_value == 32'b0) ? rs1_value : rs1_value % rs2_value; // REMU
+                    {7'b0000001, 3'b111}: writeback_value = (rs2_value == 64'b0) ? rs1_value : rs1_value % rs2_value; // REMU
                     default: begin
                         register_write_enable = 1'b0;
                         illegal_instruction = 1'b1;
@@ -509,16 +510,16 @@ module rv32i_single_cycle (
                 case (funct3)
                     3'b000: begin // LB sign-extends the selected byte
                         register_write_enable = 1'b1;
-                        writeback_value = {{24{shifted_load_data[7]}}, shifted_load_data[7:0]};
+                        writeback_value = {{56{shifted_load_data[7]}}, shifted_load_data[7:0]};
                     end
                     3'b100: begin // LBU
                         register_write_enable = 1'b1;
-                        writeback_value = {24'b0, shifted_load_data[7:0]};
+                        writeback_value = {56'b0, shifted_load_data[7:0]};
                     end
                     3'b101: begin // LHU
                         if (!data_address[0]) begin
                             register_write_enable = 1'b1;
-                            writeback_value = {16'b0, shifted_load_data[15:0]};
+                            writeback_value = {48'b0, shifted_load_data[15:0]};
                         end else begin
                             trap_valid = 1'b1;
                             trap_cause = 32'd4;
@@ -528,7 +529,7 @@ module rv32i_single_cycle (
                     3'b001: begin // LH
                         if (!data_address[0]) begin
                             register_write_enable = 1'b1;
-                            writeback_value = {{16{shifted_load_data[15]}}, shifted_load_data[15:0]};
+                            writeback_value = {{48{shifted_load_data[15]}}, shifted_load_data[15:0]};
                         end else begin
                             trap_valid = 1'b1;
                             trap_cause = 32'd4;
@@ -559,12 +560,12 @@ module rv32i_single_cycle (
                 if (funct3 == 3'b000) begin // SB
                     data_write_enable = 1'b1;
                     data_write_mask = 8'b00000001 << data_address[2:0];
-                    data_write_data = rs2_value << {data_address[2:0], 3'b000};
+                    data_write_data = ({56'b0, rs2_value[7:0]}) << {data_address[2:0], 3'b000};
                 end else if (funct3 == 3'b001) begin // SH
-                    if (!data_address[0]) begin data_write_enable = 1'b1; data_write_mask = 8'b00000011 << data_address[2:0]; data_write_data = rs2_value << {data_address[2:0], 3'b000}; end
+                    if (!data_address[0]) begin data_write_enable = 1'b1; data_write_mask = 8'b00000011 << data_address[2:0]; data_write_data = ({48'b0, rs2_value[15:0]}) << {data_address[2:0], 3'b000}; end
                     else begin trap_valid = 1'b1; trap_cause = 32'd6; trap_value = virtual_data_address; end
                 end else if (funct3 == 3'b010) begin // SW
-                    if (data_address[1:0] == 2'b00) begin data_write_enable = 1'b1; data_write_mask = 8'b00001111 << data_address[2:0]; data_write_data = rs2_value << {data_address[2:0], 3'b000}; end
+                    if (data_address[1:0] == 2'b00) begin data_write_enable = 1'b1; data_write_mask = 8'b00001111 << data_address[2:0]; data_write_data = ({32'b0, rs2_value[31:0]}) << {data_address[2:0], 3'b000}; end
                     else begin trap_valid = 1'b1; trap_cause = 32'd6; trap_value = virtual_data_address; end
                 end else if (funct3 == 3'b011) begin // SD
                     if (data_address[2:0] == 3'b000) begin data_write_enable = 1'b1; data_write_mask = 8'b11111111; end
@@ -576,7 +577,7 @@ module rv32i_single_cycle (
                 if (funct3 == 3'b010) begin // FLW
                     if (data_address[1:0] == 2'b00) begin
                         floating_register_write_enable = 1'b1;
-                        floating_writeback_value = {32'hffff_ffff, data_read_data};
+                        floating_writeback_value = {32'hffff_ffff, shifted_load_data[31:0]} ;
                     end else begin
                         trap_valid = 1'b1;
                         trap_cause = 32'd4;
@@ -587,7 +588,7 @@ module rv32i_single_cycle (
                     // the addressed word and the following word.
                     if (data_address[2:0] == 3'b000) begin
                         floating_register_write_enable = 1'b1;
-                        floating_writeback_value = {data_read_data_next_word, data_read_data};
+                        floating_writeback_value = data_read_data;
                     end else begin
                         trap_valid = 1'b1;
                         trap_cause = 32'd4;
@@ -602,8 +603,8 @@ module rv32i_single_cycle (
                 if (funct3 == 3'b010) begin
                     if (data_address[1:0] == 2'b00) begin
                         data_write_enable = 1'b1;
-                        data_write_mask = 4'b1111;
-                        data_write_data = floating_rs2_value;
+                        data_write_mask = 8'b00001111;
+                        data_write_data = floating_rs2_value[31:0];
                     end else begin
                         trap_valid = 1'b1;
                         trap_cause = 32'd6;
@@ -614,11 +615,11 @@ module rv32i_single_cycle (
                         // Split the FP register into the two little-endian
                         // memory words; both lanes commit on this clock edge.
                         data_write_enable = 1'b1;
-                        data_write_mask = 4'b1111;
-                        data_write_data = floating_registers[rs2][31:0];
-                        data_write_enable_next_word = 1'b1;
-                        data_write_mask_next_word = 4'b1111;
-                        data_write_data_next_word = floating_registers[rs2][63:32];
+                        data_write_mask = 8'b11111111;
+                        data_write_data = floating_registers[rs2];
+                        data_write_enable_next_word = 1'b0;
+                        data_write_mask_next_word = 8'b00000000;
+                        data_write_data_next_word = 64'b0;
                     end else begin
                         trap_valid = 1'b1;
                         trap_cause = 32'd6;
@@ -648,7 +649,7 @@ module rv32i_single_cycle (
                         floating_writeback_value = {32'hffff_ffff, floating_result};
                     end else begin
                         register_write_enable = 1'b1;
-                        writeback_value = floating_result;
+                        writeback_value = {{32{floating_result[31]}}, floating_result};
                         floating_flags_write_enable = |floating_exception_flags;
                         floating_flags_write_data = floating_exception_flags;
                     end

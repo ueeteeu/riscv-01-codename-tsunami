@@ -3,11 +3,12 @@
 module tb_rv32fcsr;
     logic clk = 1'b0;
     logic reset = 1'b1;
-    logic [31:0] instruction_address, instruction;
-    logic [31:0] data_address, data_write_data, data_read_data;
-    logic [3:0] data_write_mask;
+    logic [63:0] instruction_address;
+    logic [31:0] instruction;
+    logic [63:0] data_address, data_write_data, data_read_data;
+    logic [7:0] data_write_mask;
     logic data_write_enable, data_access_fault;
-    logic [31:0] program_counter;
+    logic [63:0] program_counter;
     logic illegal_instruction;
 
     always #5 clk = ~clk;
@@ -82,6 +83,7 @@ module tb_rv32fcsr;
         #11 reset = 1'b0;
         repeat (20) @(negedge clk);
 
+        $display("fcsr f3=%h f5=%h x4=%h x6=%h frm=%b", cpu.floating_registers[3], cpu.floating_registers[5], cpu.registers[4], cpu.registers[6], cpu.machine_csrs.frm);
         if (cpu.floating_registers[3] !== 64'hffff_ffff_3f80_0001 ||
             cpu.registers[4] !== 32'd1 ||
             cpu.floating_registers[5] !== 64'hffff_ffff_7f80_0000 ||

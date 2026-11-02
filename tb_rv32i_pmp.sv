@@ -93,6 +93,7 @@ module tb_rv32i_pmp;
 
         #11 reset = 1'b0;
         repeat (40) @(negedge clk);
+        $display("pmp x=%h %h %h %h",cpu.registers[3],cpu.registers[7],cpu.registers[5],cpu.registers[6]);
 
         if (cpu.machine_csrs.pmpaddr[0] !== 30'd64 ||
             cpu.machine_csrs.pmpaddr[1] !== 30'd95 ||
@@ -103,11 +104,11 @@ module tb_rv32i_pmp;
             cpu.machine_csrs.scause !== 32'd7 ||
             cpu.machine_csrs.stval !== 32'd240 ||
             cpu.machine_csrs.sepc !== 32'd92 ||
-            cpu.registers[3] !== 32'haabb_ccdd ||
-            cpu.registers[7] !== 32'h5566_7788 ||
+            cpu.registers[3] !== 64'hffff_ffff_aabb_ccdd ||
+            cpu.registers[7] !== 64'h0000_0000_5566_7788 ||
             memory.words[60] !== 32'h1122_3344 ||
-            cpu.registers[5] !== 32'd7 ||
-            cpu.registers[6] !== 32'd240 ||
+            cpu.registers[5] !== 64'd7 ||
+            cpu.registers[6] !== 64'd240 ||
             cpu.machine_csrs.current_privilege !== 2'b01 ||
             illegal_instruction)
             $fatal(1, "PMP denied-store trap failed at PC=%h", program_counter);

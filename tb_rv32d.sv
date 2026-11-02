@@ -2,14 +2,15 @@
 module tb_rv32d;
     logic clk = 1'b0;
     logic reset = 1'b1;
-    logic [31:0] instruction_address, instruction;
-    logic [31:0] data_address, data_write_data, data_write_data_next_word;
+    logic [63:0] instruction_address;
+    logic [31:0] instruction;
+    logic [63:0] data_address, data_write_data, data_write_data_next_word;
     logic data_write_enable, data_write_enable_next_word;
-    logic [3:0] data_write_mask, data_write_mask_next_word;
-    logic [31:0] data_read_data, data_read_data_next_word;
+    logic [7:0] data_write_mask, data_write_mask_next_word;
+    logic [63:0] data_read_data, data_read_data_next_word;
     logic data_access_fault, data_access_fault_next_word;
     logic [2:0] external_interrupts = 3'b000;
-    logic [31:0] program_counter;
+    logic [63:0] program_counter;
     logic illegal_instruction;
 
     always #5 clk = ~clk;
@@ -143,9 +144,9 @@ module tb_rv32d;
             cpu.floating_registers[16] !== 64'h4012_0000_0000_0000 ||
             cpu.floating_registers[17] !== 64'h4016_0000_0000_0000 ||
             cpu.floating_registers[19] !== 64'h7ff0_0000_0000_0000 ||
-            cpu.registers[2] !== 32'd0 || cpu.registers[3] !== 32'd1 ||
-            cpu.registers[4] !== 32'd1 || cpu.registers[5] !== 32'd2 ||
-            cpu.registers[6] !== 32'd2 || cpu.registers[8] !== 32'd64 ||
+            cpu.registers[2] !== 64'd0 || cpu.registers[3] !== 64'd1 ||
+            cpu.registers[4] !== 64'd1 || cpu.registers[5] !== 64'd2 ||
+            cpu.registers[6] !== 64'd2 || cpu.registers[8] !== 64'd64 ||
             memory.words[72] !== 32'b0 || memory.words[73] !== 32'h4016_0000 ||
             cpu.machine_csrs.fflags[3] !== 1'b1 ||
             illegal_instruction !== 1'b0) begin

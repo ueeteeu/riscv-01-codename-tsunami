@@ -3,21 +3,21 @@
 module tb_rv32f;
     logic clk = 1'b0;
     logic reset = 1'b1;
-    logic [31:0] instruction_address;
+    logic [63:0] instruction_address;
     logic [31:0] instruction;
-    logic [31:0] data_address;
-    logic [31:0] data_write_data;
-    logic [31:0] data_write_data_next_word;
+    logic [63:0] data_address;
+    logic [63:0] data_write_data;
+    logic [63:0] data_write_data_next_word;
     logic data_write_enable;
     logic data_write_enable_next_word;
-    logic [3:0] data_write_mask;
-    logic [3:0] data_write_mask_next_word;
-    logic [31:0] data_read_data;
-    logic [31:0] data_read_data_next_word;
+    logic [7:0] data_write_mask;
+    logic [7:0] data_write_mask_next_word;
+    logic [63:0] data_read_data;
+    logic [63:0] data_read_data_next_word;
     logic data_access_fault;
     logic data_access_fault_next_word;
     logic [2:0] external_interrupts = 3'b000;
-    logic [31:0] program_counter;
+    logic [63:0] program_counter;
     logic illegal_instruction;
 
     always #5 clk = ~clk;
@@ -206,15 +206,15 @@ module tb_rv32f;
             cpu.floating_registers[27] !== 64'hffff_ffff_4010_0000 ||
             cpu.floating_registers[28] !== 64'hffff_ffff_4010_0000 ||
             memory.words[66] !== 32'h409c_0000 ||
-            cpu.registers[2] !== 32'd2 || cpu.registers[3] !== 32'd2 ||
-            cpu.registers[4] !== 32'h3fc0_0000 || cpu.registers[5] !== 32'd1 ||
-            cpu.registers[6] !== 32'd1 || cpu.registers[7] !== 32'd0 ||
-            cpu.registers[8] !== 32'd64 || cpu.registers[9] !== 32'd2 ||
-            cpu.registers[10] !== 32'd3 || cpu.registers[11] !== 32'd3 ||
-            cpu.registers[12] !== 32'hffff_fffe ||
-            cpu.registers[13] !== 32'd0 ||
-            cpu.registers[14] !== 32'hffff_ffff ||
-            cpu.registers[15] !== 32'hffff_ffff || cpu.registers[16] !== 32'b0 ||
+            cpu.registers[2] !== 64'd2 || cpu.registers[3] !== 64'd2 ||
+            cpu.registers[4] !== 64'h0000_0000_3fc0_0000 || cpu.registers[5] !== 64'd1 ||
+            cpu.registers[6] !== 64'd1 || cpu.registers[7] !== 64'd0 ||
+            cpu.registers[8] !== 64'd64 || cpu.registers[9] !== 64'd2 ||
+            cpu.registers[10] !== 64'd3 || cpu.registers[11] !== 64'd3 ||
+            cpu.registers[12] !== 64'hffff_ffff_ffff_fffe ||
+            cpu.registers[13] !== 64'd0 ||
+            cpu.registers[14] !== 64'hffff_ffff_ffff_ffff ||
+            cpu.registers[15] !== 64'hffff_ffff_ffff_ffff || cpu.registers[16] !== 64'b0 ||
             illegal_instruction !== 1'b0) begin
             $display("f4=%h f5=%h f6=%h f7=%h f8=%h f9=%h f10=%h f11=%h",
                      cpu.floating_registers[4], cpu.floating_registers[5],
@@ -227,10 +227,19 @@ module tb_rv32f;
                      cpu.floating_registers[16], cpu.floating_registers[17],
                      cpu.floating_registers[18], cpu.floating_registers[19],
                      cpu.floating_registers[20]);
+            $display("f24=%h f25=%h f27=%h f28=%h f29=%h f30=%h f31=%h",
+                     cpu.floating_registers[24], cpu.floating_registers[25],
+                     cpu.floating_registers[27], cpu.floating_registers[28],
+                     cpu.floating_registers[29], cpu.floating_registers[30],
+                     cpu.floating_registers[31]);
             $display("x2=%h x3=%h x4=%h x5=%h x6=%h x7=%h x8=%h data=%h illegal=%b",
                      cpu.registers[2], cpu.registers[3], cpu.registers[4],
                      cpu.registers[5], cpu.registers[6], cpu.registers[7],
                      cpu.registers[8], memory.words[66], illegal_instruction);
+            $display("x9=%h x10=%h x11=%h x12=%h x13=%h x14=%h x15=%h x16=%h",
+                     cpu.registers[9], cpu.registers[10], cpu.registers[11],
+                     cpu.registers[12], cpu.registers[13], cpu.registers[14],
+                     cpu.registers[15], cpu.registers[16]);
             $fatal(1, "RV32F arithmetic, conversion, comparison, or memory mismatch");
         end
 

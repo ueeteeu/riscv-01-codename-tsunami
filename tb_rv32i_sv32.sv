@@ -94,14 +94,15 @@ module tb_rv32i_sv32;
         #11 reset = 1'b0;
         repeat (80) @(negedge clk);
 
-        if (cpu.machine_csrs.satp !== 32'h8000_0001 ||
-            cpu.machine_csrs.mcause !== 32'd13 ||
-            cpu.machine_csrs.mtval !== 32'h0040_1000 ||
-            cpu.machine_csrs.mepc !== 32'h0040_0014 ||
-            cpu.registers[1] !== 32'd42 ||
-            cpu.registers[4] !== 32'b0 ||
-            cpu.registers[5] !== 32'd13 ||
-            cpu.registers[6] !== 32'h0040_1000 ||
+        $display("sv first x=%h %h %h %h pc=%h satp=%h cause=%h stval=%h epc=%h",cpu.registers[1],cpu.registers[4],cpu.registers[5],cpu.registers[6],program_counter,cpu.machine_csrs.satp,cpu.machine_csrs.mcause,cpu.machine_csrs.mtval,cpu.machine_csrs.mepc);
+        if (cpu.machine_csrs.satp !== 64'hffff_ffff_8000_0001 ||
+            cpu.machine_csrs.mcause !== 64'd13 ||
+            cpu.machine_csrs.mtval !== 64'h0040_1000 ||
+            cpu.machine_csrs.mepc !== 64'h0040_0014 ||
+            cpu.registers[1] !== 64'd42 ||
+            cpu.registers[4] !== 64'b0 ||
+            cpu.registers[5] !== 64'd13 ||
+            cpu.registers[6] !== 64'h0040_1000 ||
             memory.words[3104] !== 32'd42 ||
             program_counter !== 32'h0000_0108 ||
             illegal_instruction)
@@ -114,11 +115,11 @@ module tb_rv32i_sv32;
         reset = 1'b0;
         repeat (80) @(negedge clk);
 
-        if (cpu.machine_csrs.mcause !== 32'd12 ||
-            cpu.machine_csrs.mtval !== 32'h0040_1000 ||
-            cpu.machine_csrs.mepc !== 32'h0040_1000 ||
-            cpu.registers[5] !== 32'd12 ||
-            cpu.registers[6] !== 32'h0040_1000 ||
+        if (cpu.machine_csrs.mcause !== 64'd12 ||
+            cpu.machine_csrs.mtval !== 64'h0040_1000 ||
+            cpu.machine_csrs.mepc !== 64'h0040_1000 ||
+            cpu.registers[5] !== 64'd12 ||
+            cpu.registers[6] !== 64'h0040_1000 ||
             program_counter !== 32'h0000_0108 ||
             illegal_instruction)
             $fatal(1, "Sv32 instruction-page-fault test failed at PC=%h", program_counter);

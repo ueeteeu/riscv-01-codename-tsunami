@@ -79,6 +79,12 @@ module rv32i_bitmanip (
                     {7'b0100100, 3'b001}: begin recognized = 1'b1; result = operand_a & ~(32'b1 << register_index); end // BCLR
                     {7'b0110100, 3'b001}: begin recognized = 1'b1; result = operand_a ^ (32'b1 << register_index); end // BINV
                     {7'b0100100, 3'b101}: begin recognized = 1'b1; result = (operand_a >> register_index) & 32'b1; end // BEXT
+                    {7'b0010000, 3'b010}: begin recognized = 1'b1; result = (operand_a << 1) + operand_b; end // SH1ADD
+                    {7'b0010000, 3'b100}: begin recognized = 1'b1; result = (operand_a << 2) + operand_b; end // SH2ADD
+                    {7'b0010000, 3'b110}: begin recognized = 1'b1; result = (operand_a << 3) + operand_b; end // SH3ADD
+                    {7'b0000100, 3'b100}: begin recognized = 1'b1; result = {16'b0, operand_a[15:0]}; end // ZEXT.H
+                    {7'b0000111, 3'b101}: begin recognized = 1'b1; result = (operand_b == 0) ? 32'b0 : operand_a; end // CZERO.EQZ
+                    {7'b0000111, 3'b111}: begin recognized = 1'b1; result = (operand_b != 0) ? 32'b0 : operand_a; end // CZERO.NEZ
                     default: begin end
                 endcase
             end
@@ -110,6 +116,15 @@ module rv32i_bitmanip (
                         end else if (function7 == 7'b0100100) begin // BEXTI
                             recognized = 1'b1;
                             result = (operand_a >> immediate_index) & 32'b1;
+                        end else if (function7 == 7'b0010100 && immediate_index == 5'd7) begin // ORC.B
+                            recognized = 1'b1;
+                            result = {(operand_a[31:24] != 0) ? 8'hff : 8'h00,
+                                      (operand_a[23:16] != 0) ? 8'hff : 8'h00,
+                                      (operand_a[15:8] != 0) ? 8'hff : 8'h00,
+                                      (operand_a[7:0] != 0) ? 8'hff : 8'h00};
+                        end else if (function7 == 7'b0110100 && immediate_index == 5'd24) begin // REV8 (RV32 word form)
+                            recognized = 1'b1;
+                            result = {operand_a[7:0], operand_a[15:8], operand_a[23:16], operand_a[31:24]};
                         end
                     end
                     default: begin end

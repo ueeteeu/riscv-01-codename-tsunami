@@ -2,15 +2,15 @@
 module tb_rv32i_load_store;
     logic clk = 1'b0;
     logic reset = 1'b1;
-    logic [31:0] instruction_address;
+    logic [63:0] instruction_address;
     logic [31:0] instruction;
-    logic [31:0] data_address;
-    logic [31:0] data_write_data;
+    logic [63:0] data_address;
+    logic [63:0] data_write_data;
     logic data_write_enable;
-    logic [3:0] data_write_mask;
-    logic [31:0] data_read_data;
+    logic [7:0] data_write_mask;
+    logic [63:0] data_read_data;
     logic data_access_fault;
-    logic [31:0] program_counter;
+    logic [63:0] program_counter;
     logic illegal_instruction;
 
     always #5 clk = ~clk;
@@ -127,12 +127,14 @@ module tb_rv32i_load_store;
 
         #11 reset = 1'b0;
         repeat (28) @(negedge clk);
+        $display("ls x=%h %h %h %h %h %h %h %h",cpu.registers[4],cpu.registers[5],cpu.registers[6],cpu.registers[7],cpu.registers[8],cpu.registers[9],cpu.registers[10],cpu.registers[11]);
 
+        $display("ls mem=%h %h",memory.words[64],memory.words[65]);
         if (memory.words[64] !== 32'h005a_005a || memory.words[65] !== 32'hffff_ff80 ||
-            cpu.registers[4] !== 32'hffff_ffff || cpu.registers[5] !== 32'h0000_00ff ||
-            cpu.registers[6] !== 32'hffff_ff80 || cpu.registers[7] !== 32'h0000_ff80 ||
-            cpu.registers[8] !== 32'hff80_5a01 || cpu.registers[9] !== 32'h0000_005a ||
-            cpu.registers[10] !== 32'h0000_005a || cpu.registers[11] !== 32'hffff_ff80 ||
+            cpu.registers[4] !== 64'hffff_ffff_ffff_ffff || cpu.registers[5] !== 64'h0000_0000_0000_00ff ||
+            cpu.registers[6] !== 64'hffff_ffff_ffff_ff80 || cpu.registers[7] !== 64'h0000_0000_0000_ff80 ||
+            cpu.registers[8] !== 64'hffff_ffff_ff80_5a01 || cpu.registers[9] !== 64'h0000_0000_0000_005a ||
+            cpu.registers[10] !== 64'h0000_0000_0000_005a || cpu.registers[11] !== 64'hffff_ffff_ffff_ff80 ||
             illegal_instruction !== 1'b0) begin
             $fatal(1, "Byte/halfword/word load-store or WFI result mismatch");
         end

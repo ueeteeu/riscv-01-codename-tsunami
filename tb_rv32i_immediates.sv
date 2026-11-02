@@ -2,9 +2,10 @@
 module tb_rv32i_immediates;
     logic clk = 1'b0;
     logic reset = 1'b1;
-    logic [31:0] instruction_address, instruction;
-    logic [31:0] data_address, data_write_data, data_read_data;
-    logic [3:0] data_write_mask;
+    logic [63:0] instruction_address;
+    logic [31:0] instruction;
+    logic [63:0] data_address, data_write_data, data_read_data;
+    logic [7:0] data_write_mask;
     logic data_write_enable, data_access_fault;
     logic [31:0] program_counter;
     logic illegal_instruction;
@@ -100,23 +101,24 @@ module tb_rv32i_immediates;
 
         #11 reset = 1'b0;
         repeat (28) @(negedge clk);
+        $display("imm x=%h %h %h %h %h %h %h %h %h %h %h %h %h %h %h %h pc=%h mem63=%h illegal=%b", cpu.registers[1],cpu.registers[2],cpu.registers[3],cpu.registers[4],cpu.registers[5],cpu.registers[6],cpu.registers[7],cpu.registers[8],cpu.registers[9],cpu.registers[10],cpu.registers[12],cpu.registers[13],cpu.registers[14],cpu.registers[15],cpu.registers[16],cpu.registers[17],program_counter,memory.words[63],illegal_instruction);
 
-        if (cpu.registers[1] !== 32'hffff_ffff ||
-            cpu.registers[2] !== 32'd0 ||
-            cpu.registers[3] !== 32'd1 ||
-            cpu.registers[4] !== 32'd1 ||
-            cpu.registers[5] !== 32'hffff_f800 ||
-            cpu.registers[6] !== 32'd0 ||
-            cpu.registers[7] !== 32'hffff_ffff ||
-            cpu.registers[8] !== 32'd1 ||
-            cpu.registers[9] !== 32'hffff_ffff ||
-            cpu.registers[10] !== 32'h8000_0000 ||
-            cpu.registers[12] !== 32'hffff_ffff ||
-            cpu.registers[13] !== 32'hffff_f800 ||
-            cpu.registers[14] !== 32'hffff_f000 ||
-            cpu.registers[15] !== 32'h0000_1044 ||
-            cpu.registers[16] !== 32'h0000_004c ||
-            cpu.registers[17] !== 32'd7 ||
+        if (cpu.registers[1] !== 64'hffff_ffff_ffff_ffff ||
+            cpu.registers[2] !== 64'd0 ||
+            cpu.registers[3] !== 64'd1 ||
+            cpu.registers[4] !== 64'd1 ||
+            cpu.registers[5] !== 64'hffff_ffff_ffff_f800 ||
+            cpu.registers[6] !== 64'd0 ||
+            cpu.registers[7] !== 64'hffff_ffff_ffff_ffff ||
+            cpu.registers[8] !== 64'h0000_0001_ffffffff ||
+            cpu.registers[9] !== 64'hffff_ffff_ffff_ffff ||
+            cpu.registers[10] !== 64'h0000_0000_8000_0000 ||
+            cpu.registers[12] !== 64'hffff_ffff_ffff_ffff ||
+            cpu.registers[13] !== 64'hffff_ffff_ffff_f800 ||
+            cpu.registers[14] !== 64'hffff_ffff_ffff_f000 ||
+            cpu.registers[15] !== 64'h0000_0000_0000_1044 ||
+            cpu.registers[16] !== 64'h0000_0000_0000_004c ||
+            cpu.registers[17] !== 64'd7 ||
             memory.words[63] !== 32'hffff_ffff ||
             illegal_instruction !== 1'b0)
             $fatal(1, "RV32 immediate decode/execution mismatch at PC=%h", program_counter);

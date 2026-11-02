@@ -112,21 +112,21 @@ module tb_rv32i_integer;
         #11 reset = 1'b0;
         repeat (40) @(negedge clk);
 
-        if (cpu.registers[3] !== 32'hffff_ffff || cpu.registers[4] !== 32'd7 ||
-            cpu.registers[8] !== 32'd12 || cpu.registers[9] !== 32'h7fff_fffe ||
-            cpu.registers[10] !== 32'hffff_fffe || cpu.registers[11] !== 32'd1 ||
-            cpu.registers[12] !== 32'd0 || cpu.registers[13] !== 32'd0) begin
+        if (cpu.registers[3] !== 64'hffff_ffff_ffff_ffff || cpu.registers[4] !== 64'd7 ||
+            cpu.registers[8] !== 64'd12 || cpu.registers[9] !== 64'h7fff_ffff_ffff_fffe ||
+            cpu.registers[10] !== 64'hffff_ffff_ffff_fffe || cpu.registers[11] !== 64'd1 ||
+            cpu.registers[12] !== 64'd0 || cpu.registers[13] !== 64'd0) begin
             $fatal(1, "RV32I arithmetic, shift, or comparison result mismatch");
         end
-        if (cpu.registers[14] !== 32'hffff_fff4 || cpu.registers[15] !== 32'hffff_ffff ||
-            cpu.registers[16] !== 32'hffff_ffff || cpu.registers[17] !== 32'd2 ||
-            cpu.registers[18] !== 32'hffff_ffff || cpu.registers[19] !== 32'h5555_5554 ||
-            cpu.registers[20] !== 32'hffff_ffff || cpu.registers[21] !== 32'd0) begin
+        if (cpu.registers[14] !== 64'hffff_ffff_ffff_fff4 || cpu.registers[15] !== 64'hffff_ffff_ffff_ffff ||
+            cpu.registers[16] !== 64'hffff_ffff_ffff_ffff || cpu.registers[17] !== 64'd2 ||
+            cpu.registers[18] !== 64'hffff_ffff_ffff_ffff || cpu.registers[19] !== 64'h5555_5555_5555_5554 ||
+            cpu.registers[20] !== 64'hffff_ffff_ffff_ffff || cpu.registers[21] !== 64'd0) begin
             $fatal(1, "RV32M multiply/divide result mismatch");
         end
-        if (cpu.registers[22] !== 32'h1234_5000 || cpu.registers[23] !== 32'h0000_1058 ||
-            cpu.registers[26] !== 32'hffff_ffff || cpu.registers[27] !== 32'd0 ||
-            cpu.registers[28] !== 32'd120 || cpu.registers[29] !== 32'd128 ||
+        if (cpu.registers[22] !== 64'h0000_0000_1234_5000 || cpu.registers[23] !== 64'h0000_0000_0000_1058 ||
+            cpu.registers[26] !== 64'hffff_ffff_ffff_ffff || cpu.registers[27] !== 64'd0 ||
+            cpu.registers[28] !== 64'd120 || cpu.registers[29] !== 64'd128 ||
             memory.words[64] !== 32'hffff_ffff || illegal_instruction !== 1'b0) begin
             $fatal(1, "Load/store, upper-immediate, branch, or jump result mismatch");
         end

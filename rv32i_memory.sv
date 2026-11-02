@@ -78,10 +78,10 @@ module rv32i_memory #(
         data_access_fault = (data_address >= MEMORY_BYTES);
         data_access_fault_next_word = (data_address >= MEMORY_BYTES - 8);
         if (data_address < MEMORY_BYTES) begin
-            data_read_data = {words[data_address[22:2] + 1'b1], words[data_address[22:2]]};
+            data_read_data = {words[{data_address[22:3], 1'b1}], words[{data_address[22:3], 1'b0}]};
         end
         if (data_address < MEMORY_BYTES - 8) begin
-            data_read_data_next_word = {words[data_address[22:2] + 3'd3], words[data_address[22:2] + 3'd2]};
+            data_read_data_next_word = {words[{data_address[22:3], 1'b0} + 3'd3], words[{data_address[22:3], 1'b0} + 3'd2]};
         end
     end
 
@@ -103,18 +103,18 @@ module rv32i_memory #(
             for (integer lane = 0; lane < 8; lane = lane + 1) begin
                 if (data_write_mask[lane]) begin
                     if (lane < 4)
-                        words[data_address[22:2]][lane * 8 +: 8] <= data_write_data[lane * 8 +: 8];
+                        words[{data_address[22:3], 1'b0}][lane * 8 +: 8] <= data_write_data[lane * 8 +: 8];
                     else
-                        words[data_address[22:2] + 1'b1][(lane - 4) * 8 +: 8] <= data_write_data[lane * 8 +: 8];
+                        words[{data_address[22:3], 1'b1}][(lane - 4) * 8 +: 8] <= data_write_data[lane * 8 +: 8];
                 end
             end
             if (!reset && data_write_enable_next_word && data_address < MEMORY_BYTES - 8) begin
                 for (integer lane = 0; lane < 8; lane = lane + 1) begin
                     if (data_write_mask_next_word[lane]) begin
                         if (lane < 4)
-                            words[data_address[22:2] + 2][lane * 8 +: 8] <= data_write_data_next_word[lane * 8 +: 8];
+                            words[{data_address[22:3], 1'b0} + 2'd2][lane * 8 +: 8] <= data_write_data_next_word[lane * 8 +: 8];
                         else
-                            words[data_address[22:2] + 3][(lane - 4) * 8 +: 8] <= data_write_data_next_word[lane * 8 +: 8];
+                            words[{data_address[22:3], 1'b1} + 2'd2][(lane - 4) * 8 +: 8] <= data_write_data_next_word[lane * 8 +: 8];
                     end
                 end
             end

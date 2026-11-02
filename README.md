@@ -130,6 +130,10 @@ instructions; they do not have independent hardware encodings.
   memory reports fetch faults for addresses outside its configured capacity;
   it is not a complete bus-fault or page-boundary model.
 
+## 3D CPU visualizer
+
+[BLENDER_RV64_VISUALIZER.md](./BLENDER_RV64_VISUALIZER.md) explains how to install the interactive 3D RV64 visualizer in Blender. The add-on builds a CPU scene, accepts assembly programs, steps instructions, and displays register and PC state.
+
 ## Source and tests
 
 - `rv32i_system.sv`: simulation integration top that connects the CPU to

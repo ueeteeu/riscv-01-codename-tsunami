@@ -1,0 +1,740 @@
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:197: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:216: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_machine_csrs.sv:250: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:143: warning: Port 27 (floating_csr_state) of rv32i_machine_csrs expects 64 bits, got 32.
+rv32i_single_cycle.sv:143:        : Padding 32 high bits of the port.
+rv32i_single_cycle.sv:143: warning: Port 28 (satp_state) of rv32i_machine_csrs expects 64 bits, got 32.
+rv32i_single_cycle.sv:143:        : Padding 32 high bits of the port.
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_sv32_mmu.sv:124: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:187: warning: Port 3 (satp) of rv32i_sv32_mmu expects 64 bits, got 32.
+rv32i_single_cycle.sv:187:        : Padding 32 high bits of the port.
+rv32i_single_cycle.sv:187: warning: Port 25 (pte_read_address) of rv32i_sv32_mmu expects 32 bits, got 64.
+rv32i_single_cycle.sv:187:        : Padding 32 high bits of the expression.
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_bitmanip.sv:54: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:219: warning: Port 2 (operand_a) of rv32i_bitmanip expects 32 bits, got 64.
+rv32i_single_cycle.sv:219:        : Pruning 32 high bits of the expression.
+rv32i_single_cycle.sv:219: warning: Port 3 (operand_b) of rv32i_bitmanip expects 32 bits, got 64.
+rv32i_single_cycle.sv:219:        : Pruning 32 high bits of the expression.
+rv32i_single_cycle.sv:219: warning: Port 5 (result) of rv32i_bitmanip expects 32 bits, got 64.
+rv32i_single_cycle.sv:219:        : Padding 32 high bits of the expression.
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32f_unit.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32d_unit.sv:120: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:239: warning: Port 5 (integer_operand) of rv32d_unit expects 32 bits, got 64.
+rv32i_single_cycle.sv:239:        : Pruning 32 high bits of the expression.
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32c_decompressor.sv:77: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:260: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:266: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:286: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:286: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:286: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:323: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_single_cycle.sv:363: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+tb_rv32d.sv:17: warning: Port 4 (instruction_address) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+tb_rv32d.sv:17: warning: Port 8 (data_address) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+tb_rv32d.sv:17: warning: Port 9 (data_write_data) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+tb_rv32d.sv:17: warning: Port 11 (data_write_mask) of rv32i_single_cycle expects 8 bits, got 4.
+tb_rv32d.sv:17:        : Padding 4 high bits of the port.
+tb_rv32d.sv:17: warning: Port 12 (data_write_data_next_word) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+tb_rv32d.sv:17: warning: Port 14 (data_write_mask_next_word) of rv32i_single_cycle expects 8 bits, got 4.
+tb_rv32d.sv:17:        : Padding 4 high bits of the port.
+tb_rv32d.sv:17: warning: Port 15 (data_read_data) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+tb_rv32d.sv:17: warning: Port 16 (data_read_data_next_word) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+tb_rv32d.sv:17: warning: Port 25 (program_counter) of rv32i_single_cycle expects 64 bits, got 32.
+tb_rv32d.sv:17:        : Padding 32 high bits of the port.
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:56: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:75: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:88: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rv32i_memory.sv:88: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+tb_rv32d.sv:33: warning: Port 3 (instruction_address) of rv32i_memory expects 64 bits, got 32.
+tb_rv32d.sv:33:        : Padding 32 high bits of the port.
+tb_rv32d.sv:33: warning: Port 7 (data_address) of rv32i_memory expects 64 bits, got 32.
+tb_rv32d.sv:33:        : Padding 32 high bits of the port.
+tb_rv32d.sv:33: warning: Port 8 (data_write_data) of rv32i_memory expects 64 bits, got 32.
+tb_rv32d.sv:33:        : Padding 32 high bits of the port.
+tb_rv32d.sv:33: warning: Port 10 (data_write_mask) of rv32i_memory expects 8 bits, got 4.
+tb_rv32d.sv:33:        : Padding 4 high bits of the port.
+tb_rv32d.sv:33: warning: Port 11 (data_write_data_next_word) of rv32i_memory expects 64 bits, got 32.
+tb_rv32d.sv:33:        : Padding 32 high bits of the port.
+tb_rv32d.sv:33: warning: Port 13 (data_write_mask_next_word) of rv32i_memory expects 8 bits, got 4.
+tb_rv32d.sv:33:        : Padding 4 high bits of the port.
+tb_rv32d.sv:33: warning: Port 14 (data_read_data) of rv32i_memory expects 64 bits, got 32.
+tb_rv32d.sv:33:        : Padding 32 high bits of the port.
+tb_rv32d.sv:33: warning: Port 15 (data_read_data_next_word) of rv32i_memory expects 64 bits, got 32.
+tb_rv32d.sv:33:        : Padding 32 high bits of the port.
+rv32d_unit.sv:133: warning: Assinging to a non-integral variable (real_a) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:134: warning: Assinging to a non-integral variable (real_b) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:135: warning: Assinging to a non-integral variable (real_c) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:136: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:137: warning: Assinging to a non-integral variable (rounded_integer) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:293: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:307: warning: Assinging to a non-integral variable (rounded_integer) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:339: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:341: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:357: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:358: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:357: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:358: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:357: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:358: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:357: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:358: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32d_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:228: warning: Assinging to a non-integral variable (real_a) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:229: warning: Assinging to a non-integral variable (real_b) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:230: warning: Assinging to a non-integral variable (real_c) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:231: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:232: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:323: warning: Assinging to a non-integral variable (integer_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:349: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:350: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:359: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:360: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:361: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:362: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:363: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:412: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:519: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:520: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:521: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:522: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:523: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:519: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:520: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:521: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:522: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:523: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:519: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:520: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:521: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:522: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:523: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:519: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:520: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:521: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:522: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
+rv32f_unit.sv:523: warning: Assinging to a non-integral variable (real_result) cannot be synthesized in an always_comb process.
