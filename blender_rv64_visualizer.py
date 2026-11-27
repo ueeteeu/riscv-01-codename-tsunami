@@ -215,19 +215,74 @@ def cube(name, location, scale, mat, parent=None):
     return obj
 
 
-def text_object(name, body, location, size=0.18, parent=None, color=None):
+def text_object(name, body, location, size=0.18, parent=None, color=None, rotation=90):
     bpy.ops.object.text_add(location=location)
     obj = bpy.context.object
     obj.name, obj.data.body = name, body
     obj.data.align_x = "CENTER"
     obj.data.size = size
-    obj.rotation_euler[0] = math.radians(90)
+    obj.rotation_euler[0] = math.radians(rotation)
     if parent:
         obj.parent = parent
     if color:
         mat = material(name + " Material", color)
         obj.data.materials.append(mat)
     return obj
+
+
+def trace(name, points, mat, width=0.035):
+    curve = bpy.data.curves.new(name + " Path", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = width
+    curve.bevel_resolution = 3
+    spline = curve.splines.new("POLY")
+    spline.points.add(len(points) - 1)
+    for point, position in zip(spline.points, points):
+        point.co = (*position, 1.0)
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
+
+
+def rounded_edges(obj, width=0.06):
+    bevel = obj.modifiers.new("Soft package edges", "BEVEL")
+    bevel.width = width
+    bevel.segments = 3
+
+
+def setup_render_camera():
+    scene = bpy.context.scene
+    target = Vector((1.2, 0, 0.45))
+    bpy.ops.object.camera_add(location=(21, -26, 29))
+    camera = bpy.context.object
+    camera.name = "CPU Render Camera"
+    camera.data.lens = 45
+    camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera = camera
+
+    for name, location, energy, size in (
+        ("Key Softbox", (0, -13, 22), 2600, 13),
+        ("Rim Softbox", (5, 12, 18), 2100, 11),
+        ("Fill Softbox", (-16, -2, 12), 1500, 10),
+    ):
+        bpy.ops.object.light_add(type="AREA", location=location)
+        light = bpy.context.object
+        light.name = name
+        light.data.energy = energy
+        light.data.shape = "DISK"
+        light.data.size = size
+        light.rotation_euler = (Vector((1, 0, 0.4)) - light.location).to_track_quat("-Z", "Y").to_euler()
+
+    world = scene.world or bpy.data.worlds.new("CPU Render World")
+    scene.world = world
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.018, 0.025, 0.045, 1)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.35
+    scene.render.resolution_x = 1920
+    scene.render.resolution_y = 1080
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
 
 
 TRANSISTOR_ESTIMATES = {
@@ -246,11 +301,11 @@ def build_estimated_transistor_view():
     a synthesized gate netlist and standard-cell library.
     """
     areas = {
-        "ALU": (-4, -1.8, 2, 3.2, 2.8),
-        "Register File": (1.0, -1.7, 2, 5.5, 3.0),
-        "Instruction Memory": (-1.0, 3.0, 2, 8.0, 1.4),
-        "Data Memory": (4.8, 1.0, 2, 2.8, 4.0),
-        "Control Unit": (-4.8, 1.1, 2, 2.0, 2.0),
+        "ALU": (-6.7, 0, 1.8, 3.2, 1.8),
+        "Register File": (-2.25, 0, 1.8, 3.2, 1.8),
+        "Instruction Memory": (12.25, 0, 1.8, 3.2, 2.8),
+        "Data Memory": (12.25, 0, 1.8, 3.2, 2.8),
+        "Control Unit": (6.7, 4, 1.8, 3.2, 1.8),
     }
     transistor_n = material("Transistor N", (0.04, 0.12, 0.8), 0.7)
     transistor_p = material("Transistor P", (0.75, 0.12, 0.04), 0.7)
@@ -320,41 +375,122 @@ loop:
 def ensure_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, -0.25))
+    bpy.ops.mesh.primitive_plane_add(size=44, location=(1.2, 0, -0.31))
     bpy.context.object.name = "Work Bench"
     bpy.context.object.data.materials.append(material("Bench", (0.025, 0.03, 0.05), 0.15))
 
     substrate = material("Green Board", (0.025, 0.25, 0.09), 0.05, 0.5)
-    dark = material("CPU Dark", (0.018, 0.025, 0.035), 0.5, 0.25)
+    package = material("CPU Package", (0.018, 0.025, 0.035), 0.5, 0.25)
     gold = material("Signal Gold", (1.0, 0.55, 0.05), 0.8, 0.2)
     blue = material("ALU Blue", (0.03, 0.25, 0.8), 0.4)
-    board = cube("RV64 CPU Board", (0, 0, 0), (13, 8, 0.4), substrate)
+    teal = material("Control Teal", (0.025, 0.38, 0.34), 0.35)
+    violet = material("System Violet", (0.28, 0.12, 0.52), 0.35)
+    silver = material("Memory Silver", (0.35, 0.42, 0.5), 0.65, 0.24)
+    board = cube("RV64 CPU Carrier Board", (1.2, 0, 0), (31, 17, 0.5), substrate)
+    rounded_edges(board, 0.18)
+    die = cube("rv32i_single_cycle Core Package", (0, 0, 0.37), (19.5, 14.5, 0.26), package)
+    rounded_edges(die, 0.14)
+    text_object("Core Package Marking", "RV64 SINGLE-CYCLE CORE  |  ARCHITECTURAL VIEW",
+                (0, -6.94, 0.55), 0.22, color=(0.85, 0.92, 1.0))
 
-    alu = cube("ALU", (-4, -1.8, 1), (3.2, 2.8, 1.0), blue)
-    cube("Register File", (1.0, -1.7, 1), (5.5, 3.0, 1.0), dark)
-    cube("Instruction Memory", (-1.0, 3.0, 1), (8.0, 1.4, 1.0), dark)
-    cube("Data Memory", (4.8, 1.0, 1), (2.8, 4.0, 1.0), dark)
-    cube("Control Unit", (-4.8, 1.1, 1), (2.0, 2.0, 1.0), dark)
-    text_object("ALU Label", "RV64 ALU", (-4, -1.75, 1.55), 0.32, color=(0.8, 0.9, 1.0))
-    text_object("RF Label", "32 × 64-bit registers", (1.0, -1.65, 1.55), 0.25, color=(0.9, 0.95, 1.0))
-    text_object("IMEM Label", "PROGRAM / INSTRUCTION MEMORY", (-1.0, 3.0, 1.55), 0.22, color=(0.9, 0.95, 1.0))
-    text_object("DMEM Label", "DATA MEMORY", (4.8, 1.0, 1.55), 0.22, color=(0.9, 0.95, 1.0))
-    text_object("CU Label", "CONTROL", (-4.8, 1.15, 1.55), 0.22, color=(0.9, 0.95, 1.0))
+    x_positions = (-6.7, -2.25, 2.25, 6.7)
+    y_positions = (4.0, 0.0, -4.0)
+    blocks = (
+        ("Program Counter", "PC / SEQUENCER", "Next PC, branch and trap flow", 0, 0, teal),
+        ("Instruction Fetch", "FETCH / FAULTS", "Instruction address and access checks", 1, 0, teal),
+        ("Compressed Decoder", "RV32C EXPANSION", "16-bit instruction decompression", 2, 0, teal),
+        ("Instruction Decoder", "DECODE / CONTROL", "Opcode decode and control signals", 3, 0, teal),
+        ("Integer Datapath", "INTEGER ALU / DATA", "RV64I arithmetic, shifts, addresses", 0, 1, blue),
+        ("Register File", "INTEGER REGISTER FILE", "32 x 64-bit architectural registers", 1, 1, blue),
+        ("Bit Manipulation Unit", "BITMANIP UNIT", "Zba / Zbb / Zbs / Zicond subset", 2, 1, blue),
+        ("Atomic Unit", "ATOMIC RESERVATION", "LR / SC and AMO decision state", 3, 1, blue),
+        ("Floating Point Units", "FP REGISTER FILE + RV32F/D", "Simulation-oriented FP execution", 0, 2, violet),
+        ("Machine CSRs", "CSR / TRAPS / PMP", "M/S state, interrupts, counters, FCSR", 1, 2, violet),
+        ("Address Translation", "Sv32 MMU / TLB", "Fetch, data, PTE translation path", 2, 2, violet),
+        ("Writeback", "WRITEBACK / NEXT PC", "Result selection and state updates", 3, 2, teal),
+    )
+    block_locations = {}
+    for object_name, label, detail, column, row, accent in blocks:
+        x, y = x_positions[column], y_positions[row]
+        block_locations[object_name] = (x, y)
+        body = cube(object_name, (x, y, 0.97), (3.9, 2.65, 0.94), package)
+        body["rtl_block"] = object_name
+        rounded_edges(body)
+        cube(object_name + " Inset", (x, y + 0.55, 1.47), (3.25, 1.05, 0.12), accent)
+        for slot in range(4):
+            cube("%s Detail %d" % (object_name, slot + 1),
+                 (x - 1.25 + slot * 0.83, y + 0.56, 1.56),
+                 (0.48, 0.45, 0.08), package)
+        text_object(object_name + " Label", label, (x, y - 1.335, 1.0),
+                    0.20, color=(0.9, 0.96, 1.0))
+        text_object(object_name + " Detail Label", detail, (x, y - 1.337, 0.76),
+                    0.105, color=(0.55, 0.78, 0.88))
 
+    register_x, register_y = block_locations["Register File"]
     for index in range(32):
-        row, column = divmod(index, 4)
-        x = -0.8 + column * 1.05
-        y = -0.9 - row * 0.30
-        register = cube("x%d" % index, (x, y, 1.52), (0.85, 0.20, 0.12), gold if index else dark)
+        row, column = divmod(index, 8)
+        x = register_x - 1.52 + column * 0.435
+        y = register_y + 0.76 - row * 0.36
+        register = cube("x%d" % index, (x, y, 1.56), (0.34, 0.25, 0.07),
+                        gold if index else silver)
         register["register_index"] = index
-        text_object("x%d value" % index, "0", (x, y, 1.62), 0.09, color=(1, 1, 1))
+        text_object("x%d value" % index, "0", (x, y, 1.602), 0.052,
+                    color=(1, 1, 1), rotation=0)
 
-    pc = cube("Program Counter", (-4.6, 3.0, 1.55), (2.0, 0.55, 0.25), gold)
-    text_object("PC Value", "PC: 0", (-4.6, 3.0, 1.75), 0.18, color=(1, 1, 1), parent=board)
+    wire = material("Data Bus Gold", (1.0, 0.48, 0.06), 0.72, 0.22)
+    control_wire = material("Control Bus Cyan", (0.1, 0.78, 0.92), 0.55, 0.22)
+    for row in range(3):
+        y = y_positions[row]
+        for column in range(3):
+            left = x_positions[column] + 1.96
+            right = x_positions[column + 1] - 1.96
+            trace("Pipeline Bus R%d C%d" % (row, column),
+                  ((left, y, 1.49), (right, y, 1.49)), wire)
+    for column in range(4):
+        x = x_positions[column]
+        for row in range(2):
+            top = y_positions[row] - 1.34
+            bottom = y_positions[row + 1] + 1.34
+            trace("Control Interconnect C%d R%d" % (column, row),
+                  ((x, top, 1.49), (x, bottom, 1.49)), control_wire, 0.025)
+
+    memory = cube("rv32i_memory Simulation Memory", (12.25, 0, 0.92), (4.1, 6.3, 0.86), package)
+    memory["integration_boundary"] = "Simulation wrapper, external to rv32i_single_cycle"
+    rounded_edges(memory, 0.12)
+    cube("Memory Inset", (12.25, 0.55, 1.4), (3.4, 3.8, 0.12), silver)
+    for row, label in enumerate(("INSTRUCTION", "DATA", "PTE SIDEBAND")):
+        y = 1.45 - row * 1.15
+        cube("Memory Bank %d" % row, (12.25, y, 1.51), (2.8, 0.72, 0.08), teal)
+        text_object("Memory Bank Label %d" % row, label,
+                    (12.25, y - 0.02, 1.56), 0.12, color=(1, 1, 1), rotation=0)
+    text_object("Simulation Memory Marking", "rv32i_memory\nSIMULATION WRAPPER",
+                (12.25, -3.18, 0.98), 0.20, color=(0.9, 0.96, 1.0))
+
+    bus_y = (2.0, 0.0, -2.0)
+    for index, (label, y) in enumerate(zip(("INSTRUCTION", "DATA", "PTE"), bus_y)):
+        trace(label + " Memory Bus",
+              ((9.76, y, 1.35), (10.18, y, 1.35)), wire if index == 1 else control_wire, 0.04)
+        text_object(label + " Bus Label", label, (9.97, y + 0.27, 1.38),
+                    0.085, color=(0.9, 0.96, 1.0))
+
+    io_header = cube("Clock Reset Interrupt Time Header", (-11.55, 0, 0.78),
+                     (1.2, 6.2, 0.85), package)
+    rounded_edges(io_header, 0.1)
+    for index in range(12):
+        y = -2.65 + index * 0.48
+        cube("I/O Contact %02d" % index, (-11.55, y, 1.27), (0.38, 0.24, 0.12), gold)
+    text_object("External Inputs Label", "PLATFORM I/O\nCLK  RESET\nIRQ  TIME",
+                (-11.55, -3.16, 0.82), 0.16, color=(0.9, 0.96, 1.0))
+
+    pc_x, pc_y = block_locations["Program Counter"]
+    pc = bpy.data.objects["Program Counter"]
+    text_object("PC Value", "PC: 0", (pc_x, pc_y - 1.34, 0.56),
+                0.12, color=(1, 1, 1))
     scene = bpy.context.scene
     scene["rv64_objects_created"] = True
-    scene["rv64_board"] = board.name
-    return alu, pc
+    scene["rv64_board"] = die.name
+    setup_render_camera()
+    return bpy.data.objects["Integer Datapath"], pc
 
 
 class RV64BuildScene(bpy.types.Operator):
@@ -420,12 +556,15 @@ def ensure_register_display(context):
 
 def update_visuals(context, vm):
     for index, value in enumerate(vm.registers):
-        label = bpy.data.objects.get("x%d value" % index)
-        if label:
-            label.data.body = "0x%x" % (value & MASK64)
+        value_label = bpy.data.objects.get("x%d value" % index)
+        if value_label:
+            value_label.data.body = "0x%x" % (value & MASK64)
+            value_label.data.size = min(0.052, 0.5 / len(value_label.data.body))
         register = bpy.data.objects.get("x%d" % index)
         if register:
-            register.scale.z = 0.12 + (index and 0.16 * (abs(signed64(value)) % 8) / 8.0)
+            register.dimensions.z = 0.07 + (index and 0.14 * (abs(signed64(value)) % 8) / 8.0)
+            if value_label:
+                value_label.location.z = register.location.z + register.dimensions.z / 2 + 0.008
     pc = bpy.data.objects.get("PC Value")
     if pc:
         pc.data.body = "PC: %d   %s" % (vm.pc, vm.last)
